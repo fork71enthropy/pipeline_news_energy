@@ -76,22 +76,22 @@ Une seule app Meta débloque les deux plateformes. Commence par là : c'est la d
 6. Dans **User authentication settings** de l'app :
    - **App permissions** : **Read and write** ;
    - **Type of App** : **Web App, Automated App or Bot** (client confidentiel, qui a un Client Secret) ;
-   - **Callback URI / Redirect URL** : `http://127.0.0.1:8765/callback`, à l'identique (c'est l'adresse où `autoriser_x.py` attend la réponse de X). Si la console refuse cette adresse, mets-en une autre et copie-la dans `X_REDIRECT_URI` du `.env` ;
+   - **Callback URI / Redirect URL** : `http://127.0.0.1:8765/callback`, à l'identique (c'est l'adresse où `scripts/autoriser_x.py` attend la réponse de X). Si la console refuse cette adresse, mets-en une autre et copie-la dans `X_REDIRECT_URI` du `.env` ;
    - **Website URL** : obligatoire, n'importe quelle page à toi (ton profil X, par exemple).
    Enregistre.
 7. Dans **Keys and tokens**, section **OAuth 2.0 Client ID and Client Secret** : copie le **Client ID** dans `X_CLIENT_ID` et le **Client Secret** dans `X_CLIENT_SECRET` du `.env`. Le Client Secret ne s'affiche qu'une fois : régénère-le si tu ne l'as plus.
 8. Dans ton terminal, sur ta machine (il faut un navigateur), lance :
    ```
-   .venv/bin/python autoriser_x.py
+   .venv/bin/python -m scripts.autoriser_x
    ```
    Le navigateur s'ouvre sur X : vérifie que c'est bien le compte du projet, puis **Autoriser**. Le script récupère la réponse tout seul, écrit le refresh token dans `X_REFRESH_TOKEN` du `.env` sans l'afficher, et liste les scopes accordés. Il en faut 5 : `tweet.read`, `tweet.write`, `users.read`, `media.write` (envoi de l'affiche), `offline.access` (sans lui, pas de refresh token).
 
 ### Comment le jeton est géré
 
-- Le **jeton d'accès** OAuth 2.0 expire au bout de **2 heures** : il n'est donc pas dans le `.env`. À chaque passage, `jeton_x.py` le réutilise s'il est encore valide, sinon il en demande un nouveau avec le refresh token.
+- Le **jeton d'accès** OAuth 2.0 expire au bout de **2 heures** : il n'est donc pas dans le `.env`. À chaque passage, `pipeline/diffusion/jeton_x.py` le réutilise s'il est encore valide, sinon il en demande un nouveau avec le refresh token.
 - Le **refresh token** change à chaque rafraîchissement et l'ancien devient invalide. Le nouveau est enregistré aussitôt dans la table `jetons_oauth` de Postgres, avant toute publication. Le `X_REFRESH_TOKEN` du `.env` ne sert que de **point de départ** : après le premier passage, c'est la base qui fait foi.
-- **Nouvelle autorisation** (jeton révoqué, base vidée, scopes à changer) : relance `autoriser_x.py`. Le script repère que `X_REFRESH_TOKEN` a changé et repart de lui.
-- **Railway** : la base de Railway est différente de la base locale. Il faudra mettre dans les variables Railway un refresh token **jamais utilisé en local** (lancer `autoriser_x.py` juste avant, sans lancer de publication en local ensuite), sinon il sera déjà invalide.
+- **Nouvelle autorisation** (jeton révoqué, base vidée, scopes à changer) : relance `python -m scripts.autoriser_x`. Le script repère que `X_REFRESH_TOKEN` a changé et repart de lui.
+- **Railway** : la base de Railway est différente de la base locale. Il faudra mettre dans les variables Railway un refresh token **jamais utilisé en local** (lancer `python -m scripts.autoriser_x` juste avant, sans lancer de publication en local ensuite), sinon il sera déjà invalide.
 - Si le rafraîchissement échoue, une alerte Telegram part et rien n'est publié.
 
 ### Contraintes à connaître pour le code
@@ -111,7 +111,7 @@ Une seule app Meta débloque les deux plateformes. Commence par là : c'est la d
 - [ ] Compte développeur X créé avec le compte du projet, crédits ajoutés, plafond fixé
 - [ ] App X en Read and write, type Web App / Bot, Callback URI `http://127.0.0.1:8765/callback`
 - [ ] `X_CLIENT_ID` et `X_CLIENT_SECRET` (section OAuth 2.0) dans `.env`
-- [ ] `autoriser_x.py` lancé : `X_REFRESH_TOKEN` rempli, 5 scopes accordés
+- [ ] `scripts/autoriser_x.py` lancé : `X_REFRESH_TOKEN` rempli, 5 scopes accordés
 - [x] Décision : pas de lien dans les posts X (0,015 $ par post au lieu de 0,20 $)
 - [x] Décision : Facebook et Instagram abandonnés, X seulement
 

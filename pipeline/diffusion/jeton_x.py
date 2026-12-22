@@ -6,7 +6,7 @@ import psycopg
 from psycopg.rows import dict_row
 from xdk.oauth2_auth import OAuth2PKCEAuth
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL
 
 PLATEFORME = "x"
 SCOPES = ["tweet.read", "tweet.write", "users.read", "media.write", "offline.access"]
@@ -48,7 +48,7 @@ def jeton_acces():
             empreinte_depart = empreinte(depart)
         elif ligne is None:
             raise RuntimeError(
-                "aucun refresh token X : lance autoriser_x.py, ou renseigne X_REFRESH_TOKEN"
+                "aucun refresh token X : lance python -m scripts.autoriser_x, ou renseigne X_REFRESH_TOKEN"
             )
         elif ligne["expire_le"] > maintenant + MARGE:
             return ligne["access_token"]

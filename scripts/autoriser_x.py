@@ -3,18 +3,17 @@ import os
 import secrets
 import urllib.parse
 import webbrowser
-from pathlib import Path
 
 from dotenv import set_key
 from xdk.oauth2_auth import OAuth2PKCEAuth
 
-import config  # noqa: F401  (charge le .env)
-from jeton_x import SCOPES
+from pipeline.config import RACINE
+from pipeline.diffusion.jeton_x import SCOPES
 
 # À lancer une fois, dans ton terminal, sur une machine avec un navigateur.
 # L'URL de rappel doit être déclarée à l'identique dans les réglages de l'app X.
 URL_RAPPEL = os.environ.get("X_REDIRECT_URI") or "http://127.0.0.1:8765/callback"
-FICHIER_ENV = Path(__file__).parent / ".env"
+FICHIER_ENV = RACINE / ".env"
 
 
 DELAI_ATTENTE = 600  # secondes

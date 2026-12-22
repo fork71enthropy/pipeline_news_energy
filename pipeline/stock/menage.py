@@ -1,6 +1,6 @@
 import psycopg
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL
 
 DELAI_EXPIRATION = "3 days"
 

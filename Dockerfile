@@ -16,5 +16,5 @@ RUN pip install -r requirements.txt \
 
 COPY . .
 
-# Chaque service cron de Railway remplace cette commande (voir configurer_railway.py).
+# Chaque service cron de Railway remplace cette commande (voir scripts/configurer_railway.py).
 CMD ["python", "taches.py", "publication"]

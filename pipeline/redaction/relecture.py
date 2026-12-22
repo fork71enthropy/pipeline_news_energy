@@ -1,10 +1,9 @@
-from pathlib import Path
-
 from pydantic import BaseModel
 
-from notation import MODELE, charger_skill
+from pipeline.config import RACINE
+from pipeline.redaction.notation import MODELE, charger_skill
 
-SKILL = charger_skill(Path(__file__).parent / "skills" / "relecture-titre-energie")
+SKILL = charger_skill(RACINE / "skills" / "relecture-titre-energie")
 
 MOIS = [
     "janvier", "février", "mars", "avril", "mai", "juin",

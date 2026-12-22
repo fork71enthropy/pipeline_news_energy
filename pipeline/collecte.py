@@ -9,7 +9,7 @@ from email.utils import parsedate_to_datetime
 import psycopg
 from bs4 import BeautifulSoup
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL
 
 SOURCES = {
     "Connaissance des Énergies": "https://www.connaissancedesenergies.org/rss.xml",

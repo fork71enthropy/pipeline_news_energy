@@ -1,5 +1,4 @@
 import re
-from pathlib import Path
 
 import psycopg
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -7,9 +6,8 @@ from markupsafe import Markup, escape
 from playwright.sync_api import sync_playwright
 from psycopg.rows import dict_row
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL, RACINE
 
-RACINE = Path(__file__).parent
 DOSSIER_POLICES = RACINE / "assets" / "fonts"
 DOSSIER_AFFICHES = RACINE / "affiches"
 COTE = 1080

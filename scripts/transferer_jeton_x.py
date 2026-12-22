@@ -3,10 +3,10 @@ import sys
 
 import psycopg
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL
 
 # Donne au service Railway « publication » le refresh token X courant, une seule fois, au
-# déploiement. Il passe par la variable X_REFRESH_TOKEN (point de départ de jeton_x.py) :
+# déploiement. Il passe par la variable X_REFRESH_TOKEN (point de départ de pipeline/diffusion/jeton_x.py) :
 # au premier passage, Railway l'échange et range le nouveau dans sa propre base, sans que
 # celle-ci ait besoin d'une adresse publique.
 # Un refresh token ne sert qu'une fois : s'il restait aussi en local, un lancement local le

@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import psycopg
 from psycopg.rows import dict_row
 import requests
-import publication as P
-from config import DATABASE_URL
+from pipeline.diffusion import publication as P
+from pipeline.config import DATABASE_URL
 
 # 1. Filtre anti-lien
 cas = {

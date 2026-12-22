@@ -3,8 +3,8 @@ import commun  # noqa: F401  (chemin du projet)
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 import psycopg
-from config import DATABASE_URL
-import jeton_x as J
+from pipeline.config import DATABASE_URL
+from pipeline.diffusion import jeton_x as J
 
 appels = []
 compteur = [0]
@@ -77,7 +77,7 @@ assert vu["auth"] == "Bearer AT_TEST"
 print("7. upload : en-tête Authorization: Bearer <jeton OAuth 2.0>")
 
 # 8. Serveur de rappel d'autoriser_x
-import autoriser_x as A
+from scripts import autoriser_x as A
 A.URL_RAPPEL = "http://127.0.0.1:8799/callback"
 res = {}
 t = threading.Thread(target=lambda: res.update(code=A.attendre_code("ETAT")))

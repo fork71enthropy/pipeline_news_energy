@@ -1,8 +1,8 @@
 import psycopg
 from psycopg.rows import dict_row
 
-from config import DATABASE_URL
-from menage import DELAI_EXPIRATION
+from pipeline.config import DATABASE_URL
+from pipeline.stock.menage import DELAI_EXPIRATION
 
 # Meilleur score d'abord. À score égal, le plus récent (pile, pas file).
 # pubDate n'a que le jour : date_collecte départage deux articles du même jour collectés

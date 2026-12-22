@@ -3,8 +3,8 @@ import commun  # noqa: F401  (chemin du projet)
 from pathlib import Path
 import psycopg
 from psycopg.rows import dict_row
-from config import DATABASE_URL
-import publication as P
+from pipeline.config import DATABASE_URL
+from pipeline.diffusion import publication as P
 
 P.connecter_x = lambda: None
 P.client_x = lambda: "faux"

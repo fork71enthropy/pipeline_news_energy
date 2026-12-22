@@ -1,14 +1,12 @@
-from pathlib import Path
-
 import anthropic
 import psycopg
 from psycopg.rows import dict_row
 from pydantic import BaseModel
 
-from config import DATABASE_URL
+from pipeline.config import DATABASE_URL, RACINE
 
 MODELE = "claude-opus-5-5"
-DOSSIER_SKILL = Path(__file__).parent / "skills" / "notation-articles-energie"
+DOSSIER_SKILL = RACINE / "skills" / "notation-articles-energie"
 
 
 def charger_skill(dossier):

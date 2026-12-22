@@ -1,7 +1,7 @@
 import commun  # noqa: F401  (chemin du projet)
 from datetime import datetime
 from types import SimpleNamespace as NS
-import notation
+from pipeline.redaction import notation
 captured = {}
 class FakeMessages:
     def parse(self, **kw):

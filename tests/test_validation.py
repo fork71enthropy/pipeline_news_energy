@@ -2,7 +2,7 @@ import os, sys
 import commun  # noqa: F401  (chemin du projet)
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import validation as V
+from pipeline.diffusion import validation as V
 
 os.environ["TELEGRAM_CHAT_ID"] = "42"
 article = {"id": 7, "url": "https://exemple.invalid/a"}

@@ -1,22 +1,21 @@
 from datetime import datetime
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import anthropic
 import psycopg
 from pydantic import BaseModel
 
-from config import DATABASE_URL
-from notation import MODELE, charger_skill
-from relecture import date_lisible, relire
-from selection import selectionner
-from telegram import alerter
-from verification import verifier
+from pipeline.config import DATABASE_URL, RACINE
+from pipeline.redaction.notation import MODELE, charger_skill
+from pipeline.redaction.relecture import date_lisible, relire
+from pipeline.redaction.verification import verifier
+from pipeline.stock.selection import selectionner
+from pipeline.telegram import alerter
 
 NB_GENERATIONS_MAX = 3  # la première génération + 2 réessais
 FUSEAU = ZoneInfo("Europe/Paris")
 
-SKILL = charger_skill(Path(__file__).parent / "skills" / "titre-affiche-energie")
+SKILL = charger_skill(RACINE / "skills" / "titre-affiche-energie")
 
 
 class Titre(BaseModel):

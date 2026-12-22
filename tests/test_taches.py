@@ -1,5 +1,5 @@
 import commun  # noqa: F401  (chemin du projet)
-import taches as T
+from pipeline import taches as T
 
 messages = []
 T.envoyer = lambda m: messages.append("HEARTBEAT " + m)

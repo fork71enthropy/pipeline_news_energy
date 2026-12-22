@@ -3,7 +3,7 @@ import os
 import sys
 import urllib.request
 
-import config  # noqa: F401  (charge le .env)
+import pipeline.config  # noqa: F401  (charge le .env)
 
 
 def envoyer(message):

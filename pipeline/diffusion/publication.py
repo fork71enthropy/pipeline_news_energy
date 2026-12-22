@@ -12,13 +12,13 @@ from xdk import Client
 from xdk.media.models import UploadRequest
 from xdk.posts.models import CreateRequest
 
-from affiche import generer_affiche
-from config import DATABASE_URL
-from jeton_x import jeton_acces
-from menage import DELAI_EXPIRATION
-from resume import produire_titre
-from telegram import alerter, envoyer
-from validation import demander_validation, limite_de_reponse
+from pipeline.config import DATABASE_URL
+from pipeline.diffusion.affiche import generer_affiche
+from pipeline.diffusion.jeton_x import jeton_acces
+from pipeline.diffusion.validation import demander_validation, limite_de_reponse
+from pipeline.redaction.resume import produire_titre
+from pipeline.stock.menage import DELAI_EXPIRATION
+from pipeline.telegram import alerter, envoyer
 
 PLATEFORME = "x"
 # Validation humaine sur Telegram avant chaque post. VALIDATION_TELEGRAM=0 pour la couper.

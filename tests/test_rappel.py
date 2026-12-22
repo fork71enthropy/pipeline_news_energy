@@ -1,6 +1,6 @@
 import sys, threading, time, urllib.request
 import commun  # noqa: F401  (chemin du projet)
-import autoriser_x as A
+from scripts import autoriser_x as A
 A.URL_RAPPEL = "http://127.0.0.1:8799/callback"
 res = {}
 t = threading.Thread(target=lambda: res.update(code=A.attendre_code("ETAT")))

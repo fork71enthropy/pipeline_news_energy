@@ -1,5 +1,5 @@
 import commun  # noqa: F401  (chemin du projet)
-from verification import LONGUEUR_MAX, verifier
+from pipeline.redaction.verification import LONGUEUR_MAX, verifier
 
 TEXTE = (
     "Le prix repère de vente du gaz augmentera de 7,2 % au 1er décembre. "

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-import config  # noqa: F401  (charge le .env)
+import pipeline.config  # noqa: F401  (charge le .env)
 
 # Dernier contrôle, humain : le titre et l'affiche partent sur Telegram avec deux boutons,
 # et rien n'est publié sans un clic sur « Publier ».
